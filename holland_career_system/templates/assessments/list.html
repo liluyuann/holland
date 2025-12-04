@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}我的测评记录{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>我的测评记录</h2>
+        
+        {% if assessments %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>测评时间</th>
+                            <th>主导类型</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for assessment in assessments %}
+                        <tr>
+                            <td>{{ assessment.created_at|date:"Y-m-d H:i" }}</td>
+                            <td>{{ assessment.dominant_types }}</td>
+                            <td>
+                                {% if assessment.completed_at %}
+                                    <span class="badge bg-success">已完成</span>
+                                {% else %}
+                                    <span class="badge bg-warning">进行中</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if assessment.completed_at %}
+                                    <a href="{% url 'assessment_result' assessment.id %}" class="btn btn-sm btn-primary">查看结果</a>
+                                {% else %}
+                                    <a href="{% url 'assessment_question' assessment.id 1 %}" class="btn btn-sm btn-secondary">继续测评</a>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="alert alert-info">
+                <p>您还没有进行过测评。</p>
+                <a href="{% url 'start_assessment' %}" class="btn btn-primary">开始第一次测评</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

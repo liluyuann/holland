@@ -1,0 +1,24 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}删除角色{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>删除角色</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <h5>确定要删除角色 "{{ role.name }}" 吗？</h5>
+                <p class="text-danger">此操作不可撤销，与该角色关联的所有权限都将丢失。</p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">确认删除</button>
+                    <a href="{% url 'admin_panel:admin_role_list' %}" class="btn btn-secondary">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

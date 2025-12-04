@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}测评详情{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>测评详情</h2>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">测评信息</h5>
+                <p><strong>测评时间:</strong> {{ assessment.created_at|date:"Y-m-d H:i" }}</p>
+                <p><strong>完成时间:</strong> 
+                    {% if assessment.completed_at %}
+                        {{ assessment.completed_at|date:"Y-m-d H:i" }}
+                    {% else %}
+                        未完成
+                    {% endif %}
+                </p>
+                <p><strong>主导类型:</strong> {{ assessment.dominant_types }}</p>
+                <p><strong>状态:</strong> 
+                    {% if assessment.completed_at %}
+                        <span class="badge bg-success">已完成</span>
+                    {% else %}
+                        <span class="badge bg-warning">进行中</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        
+        {% if assessment.completed_at %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">测评结果</h5>
+                <a href="{% url 'assessment_result' assessment.id %}" class="btn btn-primary">查看详细结果</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">继续测评</h5>
+                <a href="{% url 'assessment_question' assessment.id 1 %}" class="btn btn-primary">继续测评</a>
+            </div>
+        </div>
+        {% endif %}
+        
+        <a href="{% url 'assessment_list' %}" class="btn btn-secondary">返回测评列表</a>
+    </div>
+</div>
+{% endblock %}

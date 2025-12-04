@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="jumbotron bg-light p-5 rounded">
+    <h1 class="display-4">欢迎使用霍兰德职业兴趣评测系统</h1>
+    <p class="lead">霍兰德职业兴趣理论将人格类型和职业环境分为六种类型：现实型(R)、研究型(I)、艺术型(A)、社会型(S)、企业型(E)、常规型(C)。</p>
+    <hr class="my-4">
+    <p>通过本系统，您可以：</p>
+    <ul>
+        <li>进行专业的职业兴趣测评</li>
+        <li>获得详细的职业倾向分析报告</li>
+        <li>获取个性化的职业发展建议</li>
+        <li>探索适合您的专业和职业方向</li>
+    </ul>
+    {% if not user.is_authenticated %}
+    <a class="btn btn-primary btn-lg" href="{% url 'register' %}" role="button">立即注册</a>
+    <a class="btn btn-success btn-lg" href="{% url 'login' %}" role="button">用户登录</a>
+    {% else %}
+    <a class="btn btn-primary btn-lg" href="{% url 'start_assessment' %}" role="button">开始测评</a>
+    {% endif %}
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-4">
+        <h3>现实型 (R)</h3>
+        <p>喜欢使用工具、机器，需要基本技能的活动。典型职业如机械师、工程师、农民等。</p>
+    </div>
+    <div class="col-md-4">
+        <h3>研究型 (I)</h3>
+        <p>喜欢思考、学习、探索未知领域。典型职业如科学家、研究员、大学教授等。</p>
+    </div>
+    <div class="col-md-4">
+        <h3>艺术型 (A)</h3>
+        <p>喜欢创造、表达、独立工作。典型职业如艺术家、音乐家、作家、设计师等。</p>
+    </div>
+</div>
+
+<div class="row mt-3">
+    <div class="col-md-4">
+        <h3>社会型 (S)</h3>
+        <p>喜欢与人交往、关心他人、乐于助人。典型职业如教师、心理咨询师、护士等。</p>
+    </div>
+    <div class="col-md-4">
+        <h3>企业型 (E)</h3>
+        <p>喜欢领导、说服他人、追求权力和地位。典型职业如销售经理、律师、企业家等。</p>
+    </div>
+    <div class="col-md-4">
+        <h3>常规型 (C)</h3>
+        <p>喜欢按计划办事、注重细节、有条理。典型职业如会计师、文秘、银行职员等。</p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}编辑角色{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>编辑角色</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="name" class="form-label">角色名称</label>
+                        <input type="text" class="form-control" id="name" name="name" value="{{ role.name }}" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="description" class="form-label">描述</label>
+                        <textarea class="form-control" id="description" name="description" rows="3">{{ role.description|default:"" }}</textarea>
+                    </div>
+                    
+                    <div class="mb-3 form-check">
+                        <input type="checkbox" class="form-check-input" id="is_active" name="is_active" {% if role.is_active %}checked{% endif %}>
+                        <label class="form-check-label" for="is_active">启用角色</label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">保存</button>
+                    <a href="{% url 'admin_panel:admin_role_list' %}" class="btn btn-secondary">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

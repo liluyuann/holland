@@ -1,0 +1,54 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}角色管理{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>角色管理</h2>
+        
+        <div class="d-flex justify-content-between mb-3">
+            <h4>角色列表</h4>
+            <a href="{% url 'admin_panel:admin_role_create' %}" class="btn btn-primary">创建角色</a>
+        </div>
+        
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>角色名称</th>
+                        <th>描述</th>
+                        <th>创建时间</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for role in roles %}
+                    <tr>
+                        <td>{{ role.id }}</td>
+                        <td>{{ role.name }}</td>
+                        <td>{{ role.description|default:"无描述" }}</td>
+                        <td>{{ role.created_at|date:"Y-m-d H:i" }}</td>
+                        <td>
+                            {% if role.is_active %}
+                                <span class="badge bg-success">启用</span>
+                            {% else %}
+                                <span class="badge bg-danger">禁用</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{% url 'admin_panel:admin_role_edit' role.id %}" class="btn btn-sm btn-secondary">编辑</a>
+                            <a href="{% url 'admin_panel:admin_role_assign_permissions' role.id %}" class="btn btn-sm btn-info">分配权限</a>
+                            <a href="{% url 'admin_panel:admin_role_delete' role.id %}" class="btn btn-sm btn-danger"
+                               onclick="return confirm('确定要删除此角色吗？')">删除</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

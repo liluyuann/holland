@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+
+{% block title %}测评结果{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>霍兰德职业兴趣测评结果</h2>
+        
+        <div class="card mb-4">
+            <div class="card-header">
+                <h4>您的职业兴趣类型分布</h4>
+            </div>
+            <div class="card-body">
+                <canvas id="resultChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+        
+        <div class="row">
+            {% for type_key, score in scores.items %}
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">
+                            {% if type_key == 'R' %}现实型 (R)
+                            {% elif type_key == 'I' %}研究型 (I)
+                            {% elif type_key == 'A' %}艺术型 (A)
+                            {% elif type_key == 'S' %}社会型 (S)
+                            {% elif type_key == 'E' %}企业型 (E)
+                            {% elif type_key == 'C' %}常规型 (C)
+                            {% endif %}
+                        </h5>
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar" 
+                                 style="width: {{ score|floatformat:1 }}%" 
+                                 aria-valuenow="{{ score|floatformat:1 }}" 
+                                 aria-valuemin="0" aria-valuemax="100">
+                                {{ score|floatformat:1 }}%
+                            </div>
+                        </div>
+                        <p class="mt-2">
+                            {% if type_key == 'R' %}
+                                喜欢使用工具、机器，需要基本技能的活动
+                            {% elif type_key == 'I' %}
+                                喜欢思考、学习、探索未知领域
+                            {% elif type_key == 'A' %}
+                                喜欢创造、表达、独立工作
+                            {% elif type_key == 'S' %}
+                                喜欢与人交往、关心他人、乐于助人
+                            {% elif type_key == 'E' %}
+                                喜欢领导、说服他人、追求权力和地位
+                            {% elif type_key == 'C' %}
+                                喜欢按计划办事、注重细节、有条理
+                            {% endif %}
+                        </p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4>职业建议</h4>
+            </div>
+            <div class="card-body">
+                <p>根据您的测评结果，您的主导类型是：<strong>{{ assessment.dominant_types }}</strong></p>
+                <p>建议您考虑以下职业方向：</p>
+                <ul>
+                    {% if 'R' in assessment.dominant_types %}
+                    <li>工程技术类工作，如机械工程师、电子工程师等</li>
+                    {% endif %}
+                    {% if 'I' in assessment.dominant_types %}
+                    <li>科学研究类工作，如研究员、数据分析师等</li>
+                    {% endif %}
+                    {% if 'A' in assessment.dominant_types %}
+                    <li>创意设计类工作，如平面设计师、艺术家等</li>
+                    {% endif %}
+                    {% if 'S' in assessment.dominant_types %}
+                    <li>教育培训类工作，如教师、心理咨询师等</li>
+                    {% endif %}
+                    {% if 'E' in assessment.dominant_types %}
+                    <li>商业管理类工作，如销售经理、企业家等</li>
+                    {% endif %}
+                    {% if 'C' in assessment.dominant_types %}
+                    <li>行政财务类工作，如会计、文秘等</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        
+        <div class="mt-3">
+            <a href="{% url 'assessment_list' %}" class="btn btn-secondary">返回测评列表</a>
+            <a href="{% url 'start_assessment' %}" class="btn btn-primary">重新测评</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var ctx = document.getElementById('resultChart').getContext('2d');
+        var chart = new Chart(ctx, {
+            type: 'radar',
+            data: {
+                labels: [
+                    '现实型(R)', 
+                    '研究型(I)', 
+                    '艺术型(A)', 
+                    '社会型(S)', 
+                    '企业型(E)', 
+                    '常规型(C)'
+                ],
+                datasets: [{
+                    label: '您的得分',
+                    data: [
+                        {{ scores.R|default:0 }},
+                        {{ scores.I|default:0 }},
+                        {{ scores.A|default:0 }},
+                        {{ scores.S|default:0 }},
+                        {{ scores.E|default:0 }},
+                        {{ scores.C|default:0 }}
+                    ],
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    r: {
+                        suggestedMin: 0,
+                        suggestedMax: 100
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

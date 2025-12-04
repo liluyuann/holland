@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}用户仪表板{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>欢迎，{{ user.first_name }}{{ user.last_name }}!</h2>
+        <p>邮箱: {{ user.email }}</p>
+        
+        <div class="row mt-4">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">开始测评</h5>
+                        <p class="card-text">进行霍兰德职业兴趣测评，了解你的职业倾向</p>
+                        <a href="{% url 'start_assessment' %}" class="btn btn-primary">开始测评</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">我的测评记录</h5>
+                        <p class="card-text">查看历史测评结果和详细分析</p>
+                        <a href="{% url 'assessment_list' %}" class="btn btn-secondary">查看记录</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">个人资料</h5>
+                        <p class="card-text">管理个人信息和账户设置</p>
+                        <a href="{% url 'edit_profile' %}" class="btn btn-info">编辑资料</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

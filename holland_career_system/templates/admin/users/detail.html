@@ -1,0 +1,63 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}用户详情{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>用户详情</h2>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">基本信息</h5>
+                <p><strong>用户ID:</strong> {{ user_obj.id }}</p>
+                <p><strong>用户名:</strong> {{ user_obj.username }}</p>
+                <p><strong>邮箱:</strong> {{ user_obj.email }}</p>
+                <p><strong>姓名:</strong> {{ user_obj.first_name }} {{ user_obj.last_name }}</p>
+                <p><strong>注册时间:</strong> {{ user_obj.date_joined|date:"Y-m-d H:i" }}</p>
+                <p><strong>最后登录:</strong> 
+                    {% if user_obj.last_login %}
+                        {{ user_obj.last_login|date:"Y-m-d H:i" }}
+                    {% else %}
+                        从未登录
+                    {% endif %}
+                </p>
+                <p><strong>状态:</strong> 
+                    {% if user_obj.is_active %}
+                        <span class="badge bg-success">启用</span>
+                    {% else %}
+                        <span class="badge bg-danger">禁用</span>
+                    {% endif %}
+                </p>
+                <p><strong>管理员:</strong> 
+                    {% if user_obj.is_staff %}
+                        <span class="badge bg-primary">是</span>
+                    {% else %}
+                        <span class="badge bg-secondary">否</span>
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">角色信息</h5>
+                {% if user_roles %}
+                    <ul>
+                        {% for user_role in user_roles %}
+                            <li>{{ user_role.role.name }} (分配时间: {{ user_role.assigned_at|date:"Y-m-d H:i" }})</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>该用户尚未分配任何角色。</p>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="mt-3">
+            <a href="{% url 'admin_panel:admin_user_list' %}" class="btn btn-secondary">返回用户列表</a>
+            <a href="{% url 'admin_panel:admin_user_edit' user_obj.id %}" class="btn btn-primary">编辑用户</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

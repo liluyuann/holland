@@ -1,0 +1,42 @@
+{% extends 'admin/base.html' %}
+
+{% block title %}分配权限{% endblock %}
+
+{% block admin_content %}
+<div class="row">
+    <div class="col-md-12">
+        <h2>为角色 "{{ role.name }}" 分配权限</h2>
+        
+        <div class="card">
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    {% if permissions %}
+                        <div class="mb-3">
+                            <label class="form-label">选择权限</label>
+                            {% for permission in permissions %}
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" 
+                                           id="permission_{{ permission.id }}" 
+                                           name="permissions" 
+                                           value="{{ permission.id }}"
+                                           {% if permission.id in current_permissions %}checked{% endif %}>
+                                    <label class="form-check-label" for="permission_{{ permission.id }}">
+                                        {{ permission.name }} ({{ permission.codename }}) - {{ permission.module }}
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p>暂无权限可分配。</p>
+                    {% endif %}
+                    
+                    <button type="submit" class="btn btn-primary">保存权限</button>
+                    <a href="{% url 'admin_panel:admin_role_list' %}" class="btn btn-secondary">取消</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

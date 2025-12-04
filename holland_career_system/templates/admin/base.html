@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}管理员面板{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-header">
+                <h5>管理菜单</h5>
+            </div>
+            <div class="list-group list-group-flush">
+                <a href="{% url 'admin_panel:admin_dashboard' %}" class="list-group-item list-group-item-action {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                    仪表板
+                </a>
+                <a href="{% url 'admin_panel:admin_user_list' %}" class="list-group-item list-group-item-action {% if 'user' in request.resolver_match.url_name %}active{% endif %}">
+                    用户管理
+                </a>
+                <a href="{% url 'admin_panel:admin_role_list' %}" class="list-group-item list-group-item-action {% if 'role' in request.resolver_match.url_name %}active{% endif %}">
+                    角色管理
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        {% block admin_content %}
+        {% endblock %}
+    </div>
+</div>
+{% endblock %}
